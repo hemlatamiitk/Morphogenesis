@@ -7,16 +7,13 @@ import matplotlib.pyplot as plt
 
 
 k_g =0.55 #np.log(2) / 1.0     # Growth rate [1/hr] (doubling time tau = 1.0 hr)
-beta_0 = 1.2              # Landau saturation coefficient
-
-
 chi_vals = np.linspace(0.0, 3.0, 400)         # Active alignment coupling
 alpha_vals = np.linspace(0.0, 3.0, 400)       # Hydration disordering susceptibility
 Chi, Alpha = np.meshgrid(chi_vals, alpha_vals)
 
 # Net effective drive: r_eff = chi * k_g - alpha_eff
 r_eff = Chi * k_g - Alpha
-
+beta_0 = Chi * k_g      # Landau saturation coefficient
 # Steady-state scalar order parameter S*
 # Safe evaluation using np.maximum to prevent negative roots and RuntimeWarnings
 r_eff_clipped = np.maximum(0.0, r_eff / beta_0)
