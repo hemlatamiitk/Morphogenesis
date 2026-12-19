@@ -10,13 +10,13 @@ from scipy.integrate import solve_ivp
 
 k_g = 0.55        # Growth rate [1/hr] (doubling time tau = 1.25 hr)
 E_2D = 80.0       # 2D Monolayer elastic modulus [kPa]
-beta_0 = 1.2      # Steric saturation for S
+    
 chi = 1.5         # Nematic alignment coupling constant
 sigma_y = 100.0    # Buckling yield stress [kPa], 40 for soft/ change according to the substrate
 n_flow = 0.4      # Flow index n in (0.3, 0.5)
 Gamma_perp = 1.0    # Out-of-plane extrusion mobility
 Gamma_par = 1.0     # In-plane plastic relaxation rate
-beta_0 = chi * k_g
+beta_0 = chi * k_g   # Steric saturation for S
 # ==========================================
 # Dynamical System Definition
 # ==========================================
